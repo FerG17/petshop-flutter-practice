@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Permiso para usar internet (llamadas al API). En modo debug Flutter lo
+         añade solo, pero en una versión release hay que declararlo aquí. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="flutter_application_1"
+        android:label="PetShop"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
