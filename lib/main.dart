@@ -1,4 +1,5 @@
 import 'package:flutter_application_1/core/service_locator.dart';
+import 'package:flutter_application_1/core/theme.dart';
 import 'package:flutter_application_1/features/auth/presentation/auth_view_model.dart';
 import 'package:flutter_application_1/features/auth/presentation/login_page.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,11 +25,11 @@ class PetShopApp extends StatelessWidget {
     return MaterialApp(
       title: 'PetShop',
       debugShowCheckedModeBanner: false, // quita la cinta "DEBUG"
-      // Material Design 3: Flutter calcula TODA la paleta a partir de un color.
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      // Material Design 3: los colores salen de core/theme.dart (como en el
+      // proyecto del profesor). Flutter usa `theme` o `darkTheme` según el
+      // modo claro/oscuro del teléfono.
+      theme: MaterialTheme(const TextTheme()).light(),
+      darkTheme: MaterialTheme(const TextTheme()).dark(),
       // La primera pantalla es el login (el enunciado no pide onboarding).
       home: LoginPage(viewModel: getIt<AuthViewModel>()),
     );
