@@ -51,11 +51,13 @@ class CartApi {
 
   /// Revisa el código de respuesta. Cualquier cosa que no sea 2xx es un error.
   void _checkStatus(http.Response response, String action) {
-    if (response.statusCode == HttpStatus.unauthorized) {
-      // 401 = falta el token o ya caducó (dura 24 horas).
-      throw const ApiException(
+    // Problema con el token: el servidor responde 401 (sin token) o 403 (token
+    // inválido o caducado; dura 24 horas). Se comprobó con el servidor real.
+    if (response.statusCode == HttpStatus.unauthorized ||
+        response.statusCode == HttpStatus.forbidden) {
+      throw ApiException(
         'Your session expired. Please sign in again.',
-        statusCode: HttpStatus.unauthorized,
+        statusCode: response.statusCode,
       );
     }
     if (response.statusCode < 200 || response.statusCode >= 300) {
