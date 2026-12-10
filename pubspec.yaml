@@ -23,3 +23,11 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+# Configuración del ícono de la app (se genera con: dart run flutter_launcher_icons).
+# Escribe los íconos en android/ e ios/ a partir de UNA sola imagen.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  remove_alpha_ios: true   # iOS no admite transparencia en el ícono
